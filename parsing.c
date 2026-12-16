@@ -1,0 +1,91 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 22:33:17 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/13 22:52:12 by aelberka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	ft_free(char **res)
+{
+	int	i;
+
+	if (!res)
+		return ;
+	i = 0;
+	while (res[i])
+	{
+		free(res[i]);
+		i++;
+	}
+	free(res);
+}
+
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
+{
+	size_t	i;
+
+	if (n == 0)
+		return (0);
+	i = 0;
+	while (i < n && s1[i] && s2[i])
+	{
+		if ((unsigned char)s1[i] != (unsigned char)s2[i])
+			return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+		i++;
+	}
+	if (i < n)
+		return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+	return (0);
+}
+
+int	get_strategy(char *arg)
+{
+	if (!arg)
+		return (-2);
+	if (ft_strncmp(arg, "--simple", 9) == 0)
+		return (1);
+	else if (ft_strncmp(arg, "--medium", 9) == 0)
+		return (2);
+	else if (ft_strncmp(arg, "--complex", 10) == 0)
+		return (3);
+	else if (ft_strncmp(arg, "--adaptive", 11) == 0)
+		return (0);
+	else if (ft_strncmp(arg, "--bench", 8) == 0)
+		return (9);
+	else
+		return (-1);
+}
+int	parsing(int ac, char **av, t_data *data)
+{
+	int		i;
+	char	**s;
+
+	if (!parse_flags(ac, av, data))
+		return (0);
+	i = data->options.start;
+	if (i == ac)
+		return (0);
+	while (i < ac)
+	{
+		s = ft_split(av[i], ' ');
+		if (!s || !is_valid_number(s) || !create_stack(s, &data->a))
+		{
+			ft_free(s);
+			ft_lstclear(&data->a);
+			return (0);
+		}
+		ft_free(s);
+		i++;
+	}
+	if (checkdup(data->a))
+		return (1);
+	ft_lstclear(&data->a);
+	return (0);
+}
