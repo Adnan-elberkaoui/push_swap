@@ -42,10 +42,7 @@ int	reverse_rotate_op(char *line, t_stack_bonus **a, t_stack_bonus **b);
 int	composed_operations(char *line, t_stack_bonus **a, t_stack_bonus **b);
 int	read_instructions(int fd, t_stack_bonus **a, t_stack_bonus **b);
 int	is_sorted_bonus(t_stack_bonus *lst);
-void	init_data_bonus(t_data_bonus *data);
 int	parsing_bonus(int ac, char **av, t_data_bonus *data);
 t_stack_bonus	*ft_lstlast(t_stack_bonus *lst);
-int	ft_strncmp(const char *s1, const char *s2, size_t n);
-
 
 #endif

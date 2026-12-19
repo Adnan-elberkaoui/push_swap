@@ -1,7 +1,7 @@
 #include "checker_bonus.h"
 
 
-int	ft_strncmp(const char *s1, const char *s2, size_t n)
+static int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	size_t	i;
 
@@ -17,24 +17,6 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 	if (i < n)
 		return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 	return (0);
-}
-
-int     read_instructions(int fd , t_stack_bonus **a , t_stack_bonus **b)
-{
-    char *line;
-
-    line = get_next_line(fd);
-    while(line)
-    {
-        if (!(composed_operations(line , a , b)))
-        {
-            free(line);
-            return (0);
-        }
-        free(line);
-        line = get_next_line(fd);
-    }
-    return 1;
 }
 
 int    swap_op(char *line , t_stack_bonus **a , t_stack_bonus **b)
@@ -110,28 +92,4 @@ int    reverse_rotate_op(char *line , t_stack_bonus **a , t_stack_bonus **b)
         return (1);
     }
     return (0);
-}
-
-int composed_operations(char *line, t_stack_bonus **a, t_stack_bonus **b)
-{
-    if (swap_op(line , a , b))
-        return (1);
-    else if (push_op(line , a , b))
-        return (1);
-    else if (rotate_op(line , a , b))
-        return (1);
-    else if (reverse_rotate_op(line , a , b))
-        return (1);
-    return (0);
-}
-
-int is_sorted_bonus(t_stack_bonus *lst)
-{
-	while (lst && lst->next)
-	{
-		if(lst->value > lst->next->value)
-			return (0);
-		lst = lst->next;
-	}
-	return (1);
 }
