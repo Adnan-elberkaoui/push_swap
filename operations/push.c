@@ -25,7 +25,6 @@ void	pa(t_stack **a, t_stack **b)
 	*a = *b;
 	(*b)->next = tmp;
 	*b = tmp2;
-	printf("pa\n");
 }
 
 void	pb(t_stack **a, t_stack **b)
@@ -40,5 +39,4 @@ void	pb(t_stack **a, t_stack **b)
 	*b = *a;
 	(*a)->next = tmp;
 	*a = tmp2;
-	printf("pb\n");
 }

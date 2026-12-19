@@ -45,3 +45,14 @@ void	rank(t_stack *a)
 		tmp = tmp->next;
 	}
 }
+
+int is_sorted(t_stack *lst)
+{
+	while (lst && lst->next)
+	{
+		if(lst->value > lst->next->value)
+			return (0);
+		lst = lst->next;
+	}
+	return (1);
+}

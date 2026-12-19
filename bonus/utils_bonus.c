@@ -1,106 +1,137 @@
-#include "../get_next_line/get_next_line.h"
 #include "checker_bonus.h"
 
-int     read_instructions(int fd , t_instruction **head)
+
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
+{
+	size_t	i;
+
+	if (n == 0)
+		return (0);
+	i = 0;
+	while (i < n && s1[i] && s2[i])
+	{
+		if ((unsigned char)s1[i] != (unsigned char)s2[i])
+			return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+		i++;
+	}
+	if (i < n)
+		return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+	return (0);
+}
+
+int     read_instructions(int fd , t_stack_bonus **a , t_stack_bonus **b)
 {
     char *line;
-    t_instruction *node;
 
     line = get_next_line(fd);
     while(line)
     {
-        if(!is_valid_instruction(line))
+        if (!(composed_operations(line , a , b)))
         {
             free(line);
-            return 0;
+            return (0);
         }
-        // node = ft_lstnew_bonus(line);
-        // if(!node)
-        //     return (free(line) , 0);
-        // ft_lstadd_back_bonus(head , node);
         free(line);
         line = get_next_line(fd);
     }
     return 1;
 }
 
-int    is_valid_instruction(char *line)
+int    swap_op(char *line , t_stack_bonus **a , t_stack_bonus **b)
 {
     if(ft_strncmp(line , "sa\n" , 3) == 0)
+    {
+        sa(a);
         return (1);
+    }
     else if (ft_strncmp(line , "sb\n" ,3) == 0)
+    {
+        sb(b);
         return (1);
+    }
     else if (ft_strncmp(line , "ss\n" ,3) == 0)
+    {
+        ss(a , b);
         return (1);
-    else if (ft_strncmp(line , "pa\n" ,3) == 0)
+    }
+    return (0);
+}
+
+int    push_op(char *line , t_stack_bonus **a , t_stack_bonus **b)
+{
+    if (ft_strncmp(line , "pa\n" ,3) == 0)
+    {
+        pa(a , b);
         return (1);
+    }
     else if (ft_strncmp(line , "pb\n" ,3) == 0)
+    {
+        pb(a , b);
         return (1);
-    else if (ft_strncmp(line , "ra\n" ,3) == 0)
+    }
+    return (0);
+}
+
+int    rotate_op(char *line , t_stack_bonus **a , t_stack_bonus **b)
+{
+    if (ft_strncmp(line , "ra\n" ,3) == 0)
+    {
+        ra(a);
         return (1);
+    }
     else if (ft_strncmp(line , "rb\n" ,3) == 0)
+    {
+        rb(b);
         return (1);
+    }
     else if (ft_strncmp(line , "rr\n" ,3) == 0)
+    {
+        rr(a , b);
         return (1);
-    else if (ft_strncmp(line , "rra\n" , 4) == 0)
-        return (1);        
+    }
+    return (0);
+}
+
+int    reverse_rotate_op(char *line , t_stack_bonus **a , t_stack_bonus **b)
+{
+    if (ft_strncmp(line , "rra\n" , 4) == 0)
+    {
+        rra(a);
+        return (1);
+    }        
     else if (ft_strncmp(line , "rrb\n" , 4) == 0)
+    {
+        rrb(b);
         return (1);
+    }
     else if (ft_strncmp(line , "rrr\n" , 4) == 0)
+    {
+        rrr(a , b);
+        return (1);
+    }
+    return (0);
+}
+
+int composed_operations(char *line, t_stack_bonus **a, t_stack_bonus **b)
+{
+    if (swap_op(line , a , b))
+        return (1);
+    else if (push_op(line , a , b))
+        return (1);
+    else if (rotate_op(line , a , b))
+        return (1);
+    else if (reverse_rotate_op(line , a , b))
         return (1);
     return (0);
 }
 
-t_instruction *ft_lstnew_bonus(char *line)
+int is_sorted_bonus(t_stack_bonus *lst)
 {
-    t_instruction *node;
-
-    node = malloc(sizeof(t_instruction));
-    if(!node)
-        return NULL;
-    node->content = line;
-    node->next = NULL;
-    return node;
-}
-
-t_instruction	*ft_lstlast_bonus(t_instruction *lst)
-{
-	if (!lst)
-		return (NULL);
-	while (lst->next)
+	while (lst && lst->next)
+	{
+		if(lst->value > lst->next->value)
+			return (0);
 		lst = lst->next;
-	return (lst);
-}
-
-void	ft_lstadd_back_bonus(t_instruction **lst, t_instruction *new)
-{
-	t_instruction	*last;
-
-	if (!lst || !new)
-		return ;
-	if (!*lst)
-	{
-		*lst = new;
-		return ;
 	}
-	last = ft_lstlast_bonus(*lst);
-	last->next = new;
-}
-
-void	ft_lstclear_bonus(t_instruction **lst)
-{
-	t_instruction	*node;
-	t_instruction	*next;
-
-	if (!lst)
-		return ;
-	node = *lst;
-	while (node)
-	{
-		next = node->next;
-		free(node->content);
-		free(node);
-		node = next;
-	}
-	*lst = NULL;
+	return (1);
 }

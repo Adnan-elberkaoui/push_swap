@@ -8,7 +8,7 @@
 # include <unistd.h>
 
 typedef struct s_stack
-{
+{ 
 	int				value;
 	int				index;
 	int				rank;
@@ -65,5 +65,6 @@ void    push_a(t_stack **a , t_stack **b);
 int    get_max_byte(t_stack *a);
 void    radix(t_stack **a , t_stack **b);
 void	complex_sort(t_data *stack);
+int is_sorted(t_stack *lst);
 
 #endif

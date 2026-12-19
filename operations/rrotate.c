@@ -34,13 +34,11 @@ void	rrotate(t_stack **stack)
 void	rra(t_stack **a)
 {
 	rrotate(a);
-	printf("rra\n");
 }
 
 void	rrb(t_stack **b)
 {
 	rrotate(b);
-	printf("rrb\n");
 }
 
 void	rrr(t_stack **a, t_stack **b)
