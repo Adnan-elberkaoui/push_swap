@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   alghoritme_radix_sort.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 12:44:20 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 17:48:53 by moyazad          ###   ########.fr       */
+/*   Updated: 2026/12/20 22:14:21 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static void	radix(t_stack **a, t_stack **b, t_bench *bench)
 void	complex_sort(t_data *stack, t_bench *bench)
 {
 	if (!stack->a || stack->b || (is_sorted(stack->a)))
-		return ;	
+		return ;
 	rank(stack->a);
 	radix(&stack->a, &stack->b, bench);
 }
