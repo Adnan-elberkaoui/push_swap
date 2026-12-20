@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   alghotime_chank_sort.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:58:52 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:46:55 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:48:59 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,8 @@ static void	sort_to_a(t_stack **a, t_stack **b, t_bench *bench)
 
 void	medium_sort(t_data *stack, t_bench *bench)
 {
+	if (!stack->a || stack->b || (is_sorted(stack->a)))
+		return ;
 	rank(stack->a);
 	chunck_b(&stack->a, &stack->b, bench);
 	sort_to_a(&stack->a, &stack->b, bench);

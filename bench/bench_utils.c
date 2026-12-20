@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 12:45:03 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:50:11 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:16:09 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ double	ft_disorder(t_stack *lst)
 	int		mistake;
 	int		total_pairs;
 
-	if (!lst)
-		return (0);
+	if (!lst || !lst->next)
+		return ((double)0.0);
 	tmp = lst;
 	mistake = 0;
 	total_pairs = 0;

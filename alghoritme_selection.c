@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   alghoritme_selection.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 12:44:16 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:46:04 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:48:56 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,6 @@ static void	selection_step(t_stack **a, t_stack **b, t_bench *bench)
 
 static void	selection_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (!a || !*a || !b || (is_sorted(*a)))
-		return ;
 	while ((*a)->next)
 		selection_step(a, b, bench);
 	while ((*b))
@@ -78,5 +76,7 @@ static void	selection_sort(t_stack **a, t_stack **b, t_bench *bench)
 
 void	simple_sort(t_data *data, t_bench *bench)
 {
+	if (!data->a || data->b || (is_sorted(data->a)))
+		return ;
 	selection_sort(&data->a, &data->b, bench);
 }

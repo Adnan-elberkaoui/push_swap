@@ -63,20 +63,30 @@ int	get_strategy(char *arg)
 		return (-1);
 }
 
+static int	parse_argument(char **s, t_data *data)
+{
+	int	pos;
+
+	if (!s || !*s)
+		return (0);
+	pos = parse_flags(s, data);
+	if (pos < 0)
+		return (0);
+	if (!s[pos])
+		return (1);
+	return (is_valid_number(s + pos) && create_stack(s + pos, &data->a));
+}
+
 int	parsing(int ac, char **av, t_data *data)
 {
 	int		i;
 	char	**s;
 
-	if (!parse_flags(ac, av, data))
-		return (0);
-	i = data->options.start;
-	if (i == ac)
-		return (0);
+	i = 1;
 	while (i < ac)
 	{
 		s = ft_split(av[i], ' ');
-		if (!s || !is_valid_number(s) || !create_stack(s, &data->a))
+		if (!parse_argument(s, data))
 		{
 			ft_free(s);
 			ft_lstclear(&data->a);
@@ -85,7 +95,7 @@ int	parsing(int ac, char **av, t_data *data)
 		ft_free(s);
 		i++;
 	}
-	if (checkdup(data->a))
+	if (data->a && checkdup(data->a))
 		return (1);
 	ft_lstclear(&data->a);
 	return (0);

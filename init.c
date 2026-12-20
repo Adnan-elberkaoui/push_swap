@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:33:22 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:48:02 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/20 21:45:35 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ void	init_data(t_data *data)
 	data->a = NULL;
 	data->b = NULL;
 	data->options.bench = 0;
-	data->options.start = 1;
 	data->options.strategy = 0;
 	data->options.strategy_seen = 0;
 }
@@ -64,14 +63,17 @@ void	rank(t_stack *a)
 
 void	run_algo(t_data *data, t_bench *bench)
 {
-	int		size;
 	double	des;
 
-	size = ft_lstsize(data->a);
+	if (!data->a || data->b)
+		return ;
 	des = ft_disorder(data->a);
-	if (size <= 5)
-		small_sorted(data, bench);
-	else if (data->options.strategy == 0)
+	if (is_sorted(data->a))
+	{
+		print_bench(data, bench, des);
+		return ;
+	}
+	if (data->options.strategy == 0)
 		adaptive(data, bench, des);
 	else if (data->options.strategy == 1)
 		simple_sort(data, bench);

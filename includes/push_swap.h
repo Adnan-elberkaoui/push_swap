@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 12:44:26 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:44:27 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/20 21:45:11 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ typedef struct s_options
 {
 	int				strategy;
 	int				bench;
-	int				start;
 	int				strategy_seen;
 }					t_options;
 
@@ -78,7 +77,7 @@ void				ft_lstclear(t_stack **lst);
 void				init_data(t_data *data);
 int					parsing(int ac, char **av, t_data *data);
 int					get_strategy(char *arg);
-int					parse_flags(int ac, char **av, t_data *data);
+int					parse_flags(char **s, t_data *data);
 char				**ft_split(char const *s, char c);
 int					is_valid_number(char **str);
 int					create_stack(char **s, t_stack **a);

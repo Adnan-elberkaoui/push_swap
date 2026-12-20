@@ -34,25 +34,16 @@ static int	set_flag(t_options *options, int c)
 	return (1);
 }
 
-int	parse_flags(int ac, char **av, t_data *data)
+int	parse_flags(char **s, t_data *data)
 {
 	int	i;
-	int	c;
 
-	if (!av || !data)
-		return (0);
-	i = data->options.start;
-	while (i < ac)
+	i = 0;
+	while (s[i] && s[i][0] == '-' && s[i][1] == '-')
 	{
-		if (!av[i])
-			return (0);
-		if (av[i][0] != '-' || av[i][1] != '-')
-			break ;
-		c = get_strategy(av[i]);
-		if (!set_flag(&data->options, c))
-			return (0);
+		if (data->a || !set_flag(&data->options, get_strategy(s[i])))
+			return (-1);
 		i++;
 	}
-	data->options.start = i;
-	return (1);
+	return (i);
 }

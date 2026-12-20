@@ -44,6 +44,7 @@ static int	read_instructions(int fd, t_stack_bonus **a, t_stack_bonus **b)
 		if (!composed_operations(line, a, b))
 		{
 			free(line);
+			get_next_line(-1);
 			return (0);
 		}
 		free(line);
