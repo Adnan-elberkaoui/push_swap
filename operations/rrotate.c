@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rrotate.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:02:40 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/19 01:41:22 by moyazad          ###   ########.fr       */
+/*   Updated: 2026/12/20 12:52:10 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	rra(t_stack **a, t_bench *bench)
 	bench->rra++;
 	bench->total++;
 	rrotate(a);
-	write(1,"rra\n",4);
+	write(1, "rra\n", 4);
 }
 
 void	rrb(t_stack **b, t_bench *bench)
@@ -44,7 +44,7 @@ void	rrb(t_stack **b, t_bench *bench)
 	bench->rrb++;
 	bench->total++;
 	rrotate(b);
-	write(1,"rrb\n",4);
+	write(1, "rrb\n", 4);
 }
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench)
@@ -53,5 +53,5 @@ void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 	bench->total++;
 	rrotate(a);
 	rrotate(b);
-	write(1,"rrr\n",4);
+	write(1, "rrr\n", 4);
 }

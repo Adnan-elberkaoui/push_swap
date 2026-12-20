@@ -6,7 +6,7 @@
 /*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:33:10 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/13 22:50:03 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/20 12:50:00 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ int	checkdup(t_stack *a)
 	}
 	return (1);
 }
+
 static int	checksign(char *str)
 {
 	int	i;
@@ -48,6 +49,7 @@ static int	checksign(char *str)
 	}
 	return (1);
 }
+
 static int	checkalpha(char *str)
 {
 	int	i;

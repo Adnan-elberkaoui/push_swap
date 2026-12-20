@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing_bonus.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/20 12:44:42 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:44:43 by aelberka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 
 static void	ft_free(char **res)
@@ -5,7 +17,7 @@ static void	ft_free(char **res)
 	int	i;
 
 	if (!res)
-		return;
+		return ;
 	i = 0;
 	while (res[i])
 	{

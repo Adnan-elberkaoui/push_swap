@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   create_stack_bonus.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/20 12:44:47 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:44:48 by aelberka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 
 t_stack_bonus	*ft_lstlast(t_stack_bonus *lst)
@@ -67,8 +79,8 @@ static long	ft_atoi(char *str)
 
 int	create_stack(char **s, t_stack_bonus **a)
 {
-	int		i;
-	long	r;
+	int				i;
+	long			r;
 	t_stack_bonus	*n;
 
 	if (!s || !a || !*s)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:02:36 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/19 01:29:24 by moyazad          ###   ########.fr       */
+/*   Updated: 2026/12/20 12:52:01 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	pa(t_stack **a, t_stack **b, t_bench *bench)
 	*b = tmp2;
 	bench->pa++;
 	bench->total++;
-	write(1,"pa\n",3);
+	write(1, "pa\n", 3);
 }
 
 void	pb(t_stack **a, t_stack **b, t_bench *bench)
@@ -43,5 +43,5 @@ void	pb(t_stack **a, t_stack **b, t_bench *bench)
 	*a = tmp2;
 	bench->pb++;
 	bench->total++;
-	write(1,"pb\n",3);
+	write(1, "pb\n", 3);
 }

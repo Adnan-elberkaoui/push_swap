@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:02:42 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/19 01:55:27 by moyazad          ###   ########.fr       */
+/*   Updated: 2026/12/20 12:52:14 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	sa(t_stack **a, t_bench *bench)
 	swap(a);
 	bench->sa++;
 	bench->total++;
-	write(1,"sa\n",3);
+	write(1, "sa\n", 3);
 }
 
 void	sb(t_stack **b, t_bench *bench)
@@ -38,7 +38,7 @@ void	sb(t_stack **b, t_bench *bench)
 	swap(b);
 	bench->sb++;
 	bench->total++;
-	write(1,"sb\n",3);
+	write(1, "sb\n", 3);
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
@@ -47,5 +47,5 @@ void	ss(t_stack **a, t_stack **b, t_bench *bench)
 	swap(b);
 	bench->ss++;
 	bench->total++;
-	write(1,"ss\n",3);
+	write(1, "ss\n", 3);
 }

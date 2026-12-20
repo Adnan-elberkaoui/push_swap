@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bench.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/20 12:45:00 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:45:01 by aelberka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static void	print_strategy(t_data *data, double des)
@@ -18,11 +30,13 @@ static void	print_strategy(t_data *data, double des)
 	else if (data->options.strategy == 3)
 		ft_putstr_fd("[bench] strategy: Complex / O(n log n)\n", 2);
 }
+
 static void	print_op(char *name, int count)
 {
 	ft_putstr_fd(name, 2);
 	ft_putnbr_fd(count, 2);
 }
+
 static void	print_operations(t_bench *bench)
 {
 	ft_putstr_fd("[bench] total_ops: ", 2);

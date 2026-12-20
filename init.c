@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:33:22 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/19 22:22:23 by moyazad          ###   ########.fr       */
+/*   Updated: 2026/12/20 12:48:02 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,23 +61,23 @@ void	rank(t_stack *a)
 		tmp = tmp->next;
 	}
 }
-void run_algo(t_data *data, t_bench *bench)
+
+void	run_algo(t_data *data, t_bench *bench)
 {
 	int		size;
 	double	des;
-	//t_data data;
 
 	size = ft_lstsize(data->a);
 	des = ft_disorder(data->a);
 	if (size <= 5)
 		small_sorted(data, bench);
 	else if (data->options.strategy == 0)
-			adaptive(data, bench, des);
+		adaptive(data, bench, des);
 	else if (data->options.strategy == 1)
-			simple_sort(data, bench);
+		simple_sort(data, bench);
 	else if (data->options.strategy == 2)
-			medium_sort(data, bench);
+		medium_sort(data, bench);
 	else if (data->options.strategy == 3)
-			complex_sort(data, bench);
+		complex_sort(data, bench);
 	print_bench(data, bench, des);
 }

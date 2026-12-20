@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   alghotime_chank_sort.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:58:52 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/19 22:48:02 by moyazad          ###   ########.fr       */
+/*   Updated: 2026/12/20 12:46:55 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ static int	get_max_pos(t_stack *a)
 	while (tmp2)
 	{
 		if (r == tmp2->rank)
-			return (i);	
+			return (i);
 		i++;
 		tmp2 = tmp2->next;
 	}
@@ -85,19 +85,13 @@ static void	sort_to_a(t_stack **a, t_stack **b, t_bench *bench)
 		pos = get_max_pos(*b);
 		if (pos <= size / 2)
 		{
-			while (pos > 0)
-			{
+			while (pos-- > 0)
 				rb(b, bench);
-				pos--;
-			}
 		}
 		else if (pos < size)
 		{
-			while (pos < size)
-			{
+			while (pos++ < size)
 				rrb(b, bench);
-				pos++;
-			}
 		}
 		pa(a, b, bench);
 		size--;
@@ -107,6 +101,6 @@ static void	sort_to_a(t_stack **a, t_stack **b, t_bench *bench)
 void	medium_sort(t_data *stack, t_bench *bench)
 {
 	rank(stack->a);
-	chunck_b(&stack->a,  &stack->b, bench);
+	chunck_b(&stack->a, &stack->b, bench);
 	sort_to_a(&stack->a, &stack->b, bench);
 }

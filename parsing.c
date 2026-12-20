@@ -6,7 +6,7 @@
 /*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:33:17 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/13 22:52:12 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/20 12:49:29 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ int	get_strategy(char *arg)
 	else
 		return (-1);
 }
+
 int	parsing(int ac, char **av, t_data *data)
 {
 	int		i;

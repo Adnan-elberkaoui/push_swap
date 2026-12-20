@@ -1,15 +1,27 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   small_sorted.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/20 12:43:56 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:43:57 by aelberka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static void	sorted_two(t_stack **a, t_bench *bench)
 {
-	if((*a)->value > (*a)->next->value)
+	if ((*a)->value > (*a)->next->value)
 		sa(a, bench);
 }
 
 static void	sorted_three(t_stack **a, t_bench *bench)
 {
 	int	pos;
-	
+
 	pos = get_p_r(*a);
 	if (pos == 1)
 		rra(a, bench);
@@ -34,10 +46,11 @@ static void	sorted_four_five(t_data *data, t_bench *bench)
 	}
 }
 
-void small_sorted(t_data *data, t_bench *bench)
+void	small_sorted(t_data *data, t_bench *bench)
 {
 	int	size;
-	if(is_sorted(data->a))
+
+	if (is_sorted(data->a))
 		return ;
 	rank(data->a);
 	size = ft_lstsize(data->a);

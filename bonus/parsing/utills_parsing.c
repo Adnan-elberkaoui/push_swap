@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utills_parsing.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/20 12:44:38 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:51:10 by aelberka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 
 void	ft_lstclear(t_stack_bonus **lst)
@@ -32,6 +44,7 @@ int	checkdup(t_stack_bonus *a)
 	}
 	return (1);
 }
+
 static int	checksign(char *str)
 {
 	int	i;
@@ -51,6 +64,7 @@ static int	checksign(char *str)
 	}
 	return (1);
 }
+
 static int	checkalpha(char *str)
 {
 	int	i;

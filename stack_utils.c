@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:33:15 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/19 23:33:20 by moyazad          ###   ########.fr       */
+/*   Updated: 2026/12/20 12:43:44 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,4 +76,3 @@ void	ft_lstclear(t_stack **lst)
 	}
 	*lst = NULL;
 }
-
