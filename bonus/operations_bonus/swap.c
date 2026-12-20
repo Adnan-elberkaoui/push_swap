@@ -12,7 +12,7 @@
 
 #include "checker_bonus.h"
 
-void	swap(t_stack_bonus **list)
+static void	swap(t_stack_bonus **list)
 {
 	t_stack_bonus	*top;
 

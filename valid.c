@@ -48,7 +48,7 @@ static int	checksign(char *str)
 	}
 	return (1);
 }
-int	checkalpha(char *str)
+static int	checkalpha(char *str)
 {
 	int	i;
 

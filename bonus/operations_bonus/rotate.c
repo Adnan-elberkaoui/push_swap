@@ -13,7 +13,7 @@
 #include "checker_bonus.h"
 #include <stdio.h>
 
-void	rotate(t_stack_bonus **stack)
+static void	rotate(t_stack_bonus **stack)
 {
 	t_stack_bonus	*tmp;
 	t_stack_bonus	*last;

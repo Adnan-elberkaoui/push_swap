@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:33:15 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/15 12:55:43 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/19 23:33:20 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ t_stack	*ft_lstnew(int content)
 	if (!nnode)
 		return (NULL);
 	nnode->value = content;
-	nnode->index = 0;
 	nnode->rank = 0;
 	nnode->next = NULL;
 	return (nnode);

@@ -1,9 +1,9 @@
 #ifndef CHECKER_BONUS_H
 # define CHECKER_BONUS_H
 
-#include <stdio.h>
-#include <string.h>
-#include "get_next_line.h"
+# include <stdio.h>
+# include <string.h>
+# include "get_next_line.h"
 # include <unistd.h>
 
 typedef struct s_stack_bonus
@@ -39,9 +39,6 @@ int	push_op(char *line, t_stack_bonus **a, t_stack_bonus **b);
 int	rotate_op(char *line, t_stack_bonus **a, t_stack_bonus **b);
 int	reverse_rotate_op(char *line, t_stack_bonus **a, t_stack_bonus **b);
 
-int	composed_operations(char *line, t_stack_bonus **a, t_stack_bonus **b);
-int	read_instructions(int fd, t_stack_bonus **a, t_stack_bonus **b);
-int	is_sorted_bonus(t_stack_bonus *lst);
 int	parsing_bonus(int ac, char **av, t_data_bonus *data);
 t_stack_bonus	*ft_lstlast(t_stack_bonus *lst);
 

@@ -9,7 +9,7 @@ static void	init_data_bonus(t_data_bonus *data)
 	data->b = NULL;
 }
 
-int is_sorted_bonus(t_stack_bonus *lst)
+static int	is_sorted_bonus(t_stack_bonus *lst)
 {
 	while (lst && lst->next)
 	{
@@ -20,7 +20,7 @@ int is_sorted_bonus(t_stack_bonus *lst)
 	return (1);
 }
 
-int composed_operations(char *line, t_stack_bonus **a, t_stack_bonus **b)
+static int	composed_operations(char *line, t_stack_bonus **a, t_stack_bonus **b)
 {
     if (swap_op(line , a , b))
         return (1);
@@ -33,7 +33,7 @@ int composed_operations(char *line, t_stack_bonus **a, t_stack_bonus **b)
     return (0);
 }
 
-int     read_instructions(int fd , t_stack_bonus **a , t_stack_bonus **b)
+static int	read_instructions(int fd , t_stack_bonus **a , t_stack_bonus **b)
 {
     char *line;
 

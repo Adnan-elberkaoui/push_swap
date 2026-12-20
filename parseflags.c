@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	set_flag(t_options *options, int c)
+static int	set_flag(t_options *options, int c)
 {
 	if (!options)
 		return (0);

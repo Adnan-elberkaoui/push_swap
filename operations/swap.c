@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:02:42 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/13 22:50:16 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:55:27 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-void	swap(t_stack **list)
+static void	swap(t_stack **list)
 {
 	t_stack	*top;
 
@@ -25,18 +25,27 @@ void	swap(t_stack **list)
 	(*list)->next = top;
 }
 
-void	sa(t_stack **a)
+void	sa(t_stack **a, t_bench *bench)
 {
 	swap(a);
+	bench->sa++;
+	bench->total++;
+	write(1,"sa\n",3);
 }
 
-void	sb(t_stack **b)
+void	sb(t_stack **b, t_bench *bench)
 {
 	swap(b);
+	bench->sb++;
+	bench->total++;
+	write(1,"sb\n",3);
 }
 
-void	ss(t_stack **a, t_stack **b)
+void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
 	swap(a);
 	swap(b);
+	bench->ss++;
+	bench->total++;
+	write(1,"ss\n",3);
 }

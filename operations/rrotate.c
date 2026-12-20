@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   rrotate.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:02:40 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/15 13:06:24 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:41:22 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-void	rrotate(t_stack **stack)
+static void	rrotate(t_stack **stack)
 {
 	t_stack	*tmp;
 	t_stack	*last;
@@ -31,18 +31,27 @@ void	rrotate(t_stack **stack)
 	last->next = head;
 }
 
-void	rra(t_stack **a)
+void	rra(t_stack **a, t_bench *bench)
 {
+	bench->rra++;
+	bench->total++;
 	rrotate(a);
+	write(1,"rra\n",4);
 }
 
-void	rrb(t_stack **b)
+void	rrb(t_stack **b, t_bench *bench)
 {
+	bench->rrb++;
+	bench->total++;
 	rrotate(b);
+	write(1,"rrb\n",4);
 }
 
-void	rrr(t_stack **a, t_stack **b)
+void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 {
+	bench->rrr++;
+	bench->total++;
 	rrotate(a);
 	rrotate(b);
+	write(1,"rrr\n",4);
 }

@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	ft_free(char **res)
+static void	ft_free(char **res)
 {
 	int	i;
 
@@ -27,7 +27,7 @@ void	ft_free(char **res)
 	free(res);
 }
 
-int	ft_strncmp(const char *s1, const char *s2, size_t n)
+static int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	size_t	i;
 

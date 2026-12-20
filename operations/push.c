@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: moyazad <moyazad@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:02:36 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/15 12:28:46 by aelberka         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:29:24 by moyazad          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-void	pa(t_stack **a, t_stack **b)
+void	pa(t_stack **a, t_stack **b, t_bench *bench)
 {
 	t_stack	*tmp;
 	t_stack	*tmp2;
@@ -25,9 +24,12 @@ void	pa(t_stack **a, t_stack **b)
 	*a = *b;
 	(*b)->next = tmp;
 	*b = tmp2;
+	bench->pa++;
+	bench->total++;
+	write(1,"pa\n",3);
 }
 
-void	pb(t_stack **a, t_stack **b)
+void	pb(t_stack **a, t_stack **b, t_bench *bench)
 {
 	t_stack	*tmp;
 	t_stack	*tmp2;
@@ -39,4 +41,7 @@ void	pb(t_stack **a, t_stack **b)
 	*b = *a;
 	(*a)->next = tmp;
 	*a = tmp2;
+	bench->pb++;
+	bench->total++;
+	write(1,"pb\n",3);
 }

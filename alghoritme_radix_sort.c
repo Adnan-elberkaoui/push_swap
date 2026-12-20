@@ -1,14 +1,12 @@
 #include "push_swap.h"
 
-void    push_a(t_stack **a , t_stack **b)
+static void    push_a(t_stack **a , t_stack **b, t_bench *bench)
 {
     while (*b)
-    {
-        pa(a, b);
-    }
+        pa(a, b, bench);
 }
 
-int    get_max_byte(t_stack *a)
+static int    get_max_byte(t_stack *a)
 {
     int max_rank;
     int i;
@@ -29,7 +27,7 @@ int    get_max_byte(t_stack *a)
     }
     return i;
 }
-void    radix(t_stack **a , t_stack **b)
+static void    radix(t_stack **a , t_stack **b, t_bench *bench)
 {
     t_stack *tmp;
     int i;
@@ -44,17 +42,17 @@ void    radix(t_stack **a , t_stack **b)
         {
             tmp = *a;
             if((tmp->rank >> i & 1) == 0)
-                pb(a, b);
+                pb(a, b, bench);
             else
-                ra(a);
+                ra(a, bench);
             size--;
         }
-        push_a(a , b);
+        push_a(a , b, bench);
         i++;
     }
 }
-void	complex_sort(t_data *stack)
+void	complex_sort(t_data *stack, t_bench *bench)
 {
     rank(stack->a);
-    radix(&stack->a , &stack->b);
+    radix(&stack->a , &stack->b, bench);
 }

@@ -6,7 +6,9 @@ SRC = main.c init.c parsing.c parseflags.c valid.c \
       create_stack.c stack_utils.c ft_split.c \
       operations/swap.c operations/push.c \
       operations/rotate.c operations/rrotate.c \
-      alghotime_chank_sort.c alghoritme_radix_sort.c
+      adaptive.c small_sorted.c small_utils.c \
+      alghoritme_selection.c alghotime_chank_sort.c \
+      alghoritme_radix_sort.c bench/bench.c bench/bench_utils.c
 
 BONUS_SRC = bonus/checker_bonus.c bonus/utils_bonus.c \
             bonus/operations_bonus/swap.c \
@@ -33,9 +35,9 @@ bonus: checker
 checker: $(BONUS_OBJ)
 	$(CC) $(CFLAGS) $(BONUS_OBJ) -o checker
 
-$(OBJ): includes/push_swap.h
+$(OBJ): Makefile includes/push_swap.h
 
-$(BONUS_OBJ): bonus/checker_bonus.h bonus/parsing/parsing.h \
+$(BONUS_OBJ): Makefile bonus/checker_bonus.h bonus/parsing/parsing.h \
               bonus/get_next_line/get_next_line.h
 
 clean:
