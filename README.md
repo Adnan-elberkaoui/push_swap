@@ -36,8 +36,8 @@ We count printed moves. Both stacks share n nodes, so space is O(n). Rank counts
 
 ## Contributions
 
-- **aelberka** worked on stack operations, selection sort, chunk sort and the checker.
-- **moyazad** worked on parsing, strategy selection and disorder calculation.
+- **aelberka** worked on stack operations, selection sort, and bonus part checker.
+- **moyazad** worked on parsing, strategy selection and chunk sort / radix sort , and disorder calculation.
 
 ## Resources
 
