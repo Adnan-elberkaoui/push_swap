@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "parsing_bonus.h"
 
 t_stack_bonus	*ft_lstlast(t_stack_bonus *lst)
 {

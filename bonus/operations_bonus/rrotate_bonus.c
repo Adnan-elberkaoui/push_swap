@@ -1,42 +1,48 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push.c                                             :+:      :+:    :+:   */
+/*   rrotate_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 14:02:36 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:42:31 by aelberka         ###   ########.fr       */
+/*   Created: 2026/12/10 14:02:40 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:42:34 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 #include <stdio.h>
 
-void	pa(t_stack_bonus **a, t_stack_bonus **b)
+static void	rrotate(t_stack_bonus **stack)
 {
 	t_stack_bonus	*tmp;
-	t_stack_bonus	*tmp2;
+	t_stack_bonus	*last;
+	t_stack_bonus	*head;
 
-	if (!b || !*b || !a)
+	if (!stack || !*stack || !((*stack)->next))
 		return ;
-	tmp = *a;
-	tmp2 = (*b)->next;
-	*a = *b;
-	(*b)->next = tmp;
-	*b = tmp2;
+	last = ft_lstlast(*stack);
+	tmp = *stack;
+	head = *stack;
+	while (tmp->next->next)
+		tmp = tmp->next;
+	tmp->next = NULL;
+	*stack = last;
+	last->next = head;
 }
 
-void	pb(t_stack_bonus **a, t_stack_bonus **b)
+void	rra(t_stack_bonus **a)
 {
-	t_stack_bonus	*tmp;
-	t_stack_bonus	*tmp2;
+	rrotate(a);
+}
 
-	if (!a || !*a || !b)
-		return ;
-	tmp = *b;
-	tmp2 = (*a)->next;
-	*b = *a;
-	(*a)->next = tmp;
-	*a = tmp2;
+void	rrb(t_stack_bonus **b)
+{
+	rrotate(b);
+}
+
+void	rrr(t_stack_bonus **a, t_stack_bonus **b)
+{
+	rrotate(a);
+	rrotate(b);
 }

@@ -13,7 +13,7 @@
 #ifndef CHECKER_BONUS_H
 # define CHECKER_BONUS_H
 
-# include "get_next_line.h"
+# include "get_next_line_bonus.h"
 # include <stdio.h>
 # include <string.h>
 # include <unistd.h>

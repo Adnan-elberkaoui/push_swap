@@ -10,12 +10,14 @@ OBJ = main.o init.o parsing.o parseflags.o valid.o \
       bench/bench.o bench/bench_utils.o
 
 BONUS_OBJ = bonus/checker_bonus.o bonus/utils_bonus.o \
-            bonus/operations_bonus/swap.o bonus/operations_bonus/push.o \
-            bonus/operations_bonus/rotate.o bonus/operations_bonus/rrotate.o \
+            bonus/operations_bonus/swap_bonus.o \
+            bonus/operations_bonus/push_bonus.o \
+            bonus/operations_bonus/rotate_bonus.o \
+            bonus/operations_bonus/rrotate_bonus.o \
             bonus/parsing/parsing_bonus.o bonus/parsing/create_stack_bonus.o \
-            bonus/parsing/ft_split_bonus.o bonus/parsing/utills_parsing.o \
-            bonus/get_next_line/get_next_line.o \
-            bonus/get_next_line/get_next_line_utils.o
+            bonus/parsing/ft_split_bonus.o bonus/parsing/utills_parsing_bonus.o \
+            bonus/get_next_line/get_next_line_bonus.o \
+            bonus/get_next_line/get_next_line_utils_bonus.o
 
 all: $(NAME)
 
@@ -29,8 +31,8 @@ bonus: checker
 checker: $(BONUS_OBJ)
 	$(CC) $(BONUS_OBJ) -o checker
 
-$(BONUS_OBJ): bonus/checker_bonus.h bonus/parsing/parsing.h \
-              bonus/get_next_line/get_next_line.h
+$(BONUS_OBJ): bonus/checker_bonus.h bonus/parsing/parsing_bonus.h \
+              bonus/get_next_line/get_next_line_bonus.h
 
 clean:
 	rm -f $(OBJ) $(BONUS_OBJ)

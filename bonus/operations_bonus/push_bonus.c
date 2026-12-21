@@ -1,48 +1,42 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rrotate.c                                          :+:      :+:    :+:   */
+/*   push_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 14:02:40 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:42:34 by aelberka         ###   ########.fr       */
+/*   Created: 2026/12/10 14:02:36 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:42:31 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 #include <stdio.h>
 
-static void	rrotate(t_stack_bonus **stack)
+void	pa(t_stack_bonus **a, t_stack_bonus **b)
 {
 	t_stack_bonus	*tmp;
-	t_stack_bonus	*last;
-	t_stack_bonus	*head;
+	t_stack_bonus	*tmp2;
 
-	if (!stack || !*stack || !((*stack)->next))
+	if (!b || !*b || !a)
 		return ;
-	last = ft_lstlast(*stack);
-	tmp = *stack;
-	head = *stack;
-	while (tmp->next->next)
-		tmp = tmp->next;
-	tmp->next = NULL;
-	*stack = last;
-	last->next = head;
+	tmp = *a;
+	tmp2 = (*b)->next;
+	*a = *b;
+	(*b)->next = tmp;
+	*b = tmp2;
 }
 
-void	rra(t_stack_bonus **a)
+void	pb(t_stack_bonus **a, t_stack_bonus **b)
 {
-	rrotate(a);
-}
+	t_stack_bonus	*tmp;
+	t_stack_bonus	*tmp2;
 
-void	rrb(t_stack_bonus **b)
-{
-	rrotate(b);
-}
-
-void	rrr(t_stack_bonus **a, t_stack_bonus **b)
-{
-	rrotate(a);
-	rrotate(b);
+	if (!a || !*a || !b)
+		return ;
+	tmp = *b;
+	tmp2 = (*a)->next;
+	*b = *a;
+	(*a)->next = tmp;
+	*a = tmp2;
 }

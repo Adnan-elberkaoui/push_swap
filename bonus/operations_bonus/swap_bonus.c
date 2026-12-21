@@ -1,28 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing.h                                          :+:      :+:    :+:   */
+/*   swap_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/20 12:44:40 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:44:41 by aelberka         ###   ########.fr       */
+/*   Created: 2026/12/10 14:02:42 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:44:50 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PARSING_H
-# define PARSING_H
+#include "checker_bonus.h"
 
-# include "../checker_bonus.h"
-# include <limits.h>
-# include <stddef.h>
-# include <stdlib.h>
-# include <unistd.h>
+static void	swap(t_stack_bonus **list)
+{
+	t_stack_bonus	*top;
 
-void	ft_lstclear(t_stack_bonus **lst);
-int		checkdup(t_stack_bonus *a);
-int		is_valid_number(char **str);
-char	**ft_split(char const *s, char c);
-int		create_stack(char **s, t_stack_bonus **a);
+	if (!list || !*list || !(*list)->next)
+		return ;
+	top = *list;
+	*list = (*list)->next;
+	top->next = (*list)->next;
+	(*list)->next = top;
+}
 
-#endif
+void	sa(t_stack_bonus **a)
+{
+	swap(a);
+}
+
+void	sb(t_stack_bonus **b)
+{
+	swap(b);
+}
+
+void	ss(t_stack_bonus **a, t_stack_bonus **b)
+{
+	swap(a);
+	swap(b);
+}

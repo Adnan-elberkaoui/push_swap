@@ -1,41 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap.c                                             :+:      :+:    :+:   */
+/*   get_next_line_bonus.h                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 14:02:42 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:44:50 by aelberka         ###   ########.fr       */
+/*   Created: 2026/11/15 11:25:36 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:42:40 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#ifndef GET_NEXT_LINE_BONUS_H
+# define GET_NEXT_LINE_BONUS_H
 
-static void	swap(t_stack_bonus **list)
-{
-	t_stack_bonus	*top;
+# include <fcntl.h>
+# include <stdlib.h>
+# include <unistd.h>
 
-	if (!list || !*list || !(*list)->next)
-		return ;
-	top = *list;
-	*list = (*list)->next;
-	top->next = (*list)->next;
-	(*list)->next = top;
-}
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 
-void	sa(t_stack_bonus **a)
-{
-	swap(a);
-}
+char	*get_next_line(int fd);
+char	*ft_strdup(const char *s1);
+char	*ft_strjoin(char *s1, char *s2);
+char	*ft_strchr(const char *s, int c);
 
-void	sb(t_stack_bonus **b)
-{
-	swap(b);
-}
-
-void	ss(t_stack_bonus **a, t_stack_bonus **b)
-{
-	swap(a);
-	swap(b);
-}
+#endif

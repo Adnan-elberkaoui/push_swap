@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
-#include "parsing/parsing.h"
+#include "parsing/parsing_bonus.h"
 
 static int	error_bonus(t_data_bonus *data)
 {

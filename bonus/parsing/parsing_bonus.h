@@ -1,29 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line.h                                    :+:      :+:    :+:   */
+/*   parsing_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aelberka <aelberka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/15 11:25:36 by aelberka          #+#    #+#             */
-/*   Updated: 2026/12/20 12:42:40 by aelberka         ###   ########.fr       */
+/*   Created: 2026/12/20 12:44:40 by aelberka          #+#    #+#             */
+/*   Updated: 2026/12/20 12:44:41 by aelberka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef GET_NEXT_LINE_H
-# define GET_NEXT_LINE_H
+#ifndef PARSING_BONUS_H
+# define PARSING_BONUS_H
 
-# include <fcntl.h>
+# include "../checker_bonus.h"
+# include <limits.h>
+# include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
 
-# ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
-# endif
-
-char	*get_next_line(int fd);
-char	*ft_strdup(const char *s1);
-char	*ft_strjoin(char *s1, char *s2);
-char	*ft_strchr(const char *s, int c);
+void	ft_lstclear(t_stack_bonus **lst);
+int		checkdup(t_stack_bonus *a);
+int		is_valid_number(char **str);
+char	**ft_split(char const *s, char c);
+int		create_stack(char **s, t_stack_bonus **a);
 
 #endif
